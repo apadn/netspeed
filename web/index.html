@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" id="themeColor">
+<title>网速测试 · NetSpeed</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2" opacity=".3"/>
+          <path d="M14 14l5.2-5.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>网速测试</h1>
+        <p>NetSpeed · 本地私有化测速</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="status" id="status"><span class="dot"></span><span id="statusText">服务正常</span></span>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="切换外观" title="切换外观">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel hero" aria-labelledby="heroTitle">
+      <h2 class="sr-only" id="heroTitle">实时测速</h2>
+      <div class="gauge" id="gaugeBox" role="img" aria-label="测速仪表盘">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="gradIdle" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8e8e93"/><stop offset="1" stop-color="#c7c7cc"/></linearGradient>
+            <linearGradient id="gradPing" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ff9f0a"/><stop offset="1" stop-color="#ff453a"/></linearGradient>
+            <linearGradient id="gradDownload" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a84ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient>
+            <linearGradient id="gradUpload" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#30d158"/><stop offset="1" stop-color="#0a84ff"/></linearGradient>
+            <linearGradient id="gradDone" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5e5ce6"/><stop offset="1" stop-color="#0a84ff"/></linearGradient>
+          </defs>
+          <circle class="gauge-track" cx="120" cy="120" r="100" transform="rotate(135 120 120)"/>
+          <circle class="gauge-value" id="gaugeValue" cx="120" cy="120" r="100" transform="rotate(135 120 120)" stroke="url(#gradIdle)" stroke-dasharray="0 628.32"/>
+        </svg>
+        <div class="gauge-content">
+          <span class="phase" id="phase">准备就绪</span>
+          <div class="reading"><span class="reading-value" id="readingValue">--</span><span class="reading-unit" id="readingUnit">Mbps</span></div>
+          <span class="reading-sub" id="readingSub">点击下方按钮开始</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="primary-btn" id="startBtn">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 1 1.8 4.3"/><path d="M4 5.5V10h4.5"/></svg>
+          <span id="startLabel">开始测速</span>
+        </button>
+        <p class="hint" id="hint">依次测试延迟、下载与上传速度</p>
+      </div>
+    </section>
+
+    <section class="results" aria-label="测速结果">
+      <article class="result-card" id="cardPing">
+        <div class="result-head">
+          <span class="result-icon ping-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 3.2 11 2.6-7 1.7 3h5.3"/></svg>
+          </span>
+          <div><h3>网络延迟</h3><p>Ping / 抖动</p></div>
+        </div>
+        <div class="result-value"><strong id="pingValue">--</strong><span>ms</span></div>
+        <div class="mini-bar"><i id="pingBar"></i></div>
+        <p class="result-detail" id="pingDetail">等待测试</p>
+      </article>
+
+      <article class="result-card" id="cardDownload">
+        <div class="result-head">
+          <span class="result-icon down-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v12M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/></svg>
+          </span>
+          <div><h3>下载速度</h3><p>Download</p></div>
+        </div>
+        <div class="result-value"><strong id="downloadValue">--</strong><span>Mbps</span></div>
+        <div class="mini-bar"><i id="downloadBar"></i></div>
+        <p class="result-detail" id="downloadDetail">等待测试</p>
+      </article>
+
+      <article class="result-card" id="cardUpload">
+        <div class="result-head">
+          <span class="result-icon up-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8M7.5 12.5L12 8l4.5 4.5M4 4h16"/></svg>
+          </span>
+          <div><h3>上传速度</h3><p>Upload</p></div>
+        </div>
+        <div class="result-value"><strong id="uploadValue">--</strong><span>Mbps</span></div>
+        <div class="mini-bar"><i id="uploadBar"></i></div>
+        <p class="result-detail" id="uploadDetail">等待测试</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>NetSpeed <b id="version">v—</b></span>
+    <span>全部测速由本地容器提供 · 无登录 · 无数据库</span>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
