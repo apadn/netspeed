@@ -3,11 +3,16 @@ package main
 import (
 	"embed"
 	"io/fs"
+	"mime"
 	"net/http"
 )
 
 //go:embed all:web
 var webAssets embed.FS
+
+func init() {
+	_ = mime.AddExtensionType(".webmanifest", "application/manifest+json")
+}
 
 func newHandler(cfg config, version, commit string) (http.Handler, error) {
 	assets, err := fs.Sub(webAssets, "web")
