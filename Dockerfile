@@ -6,7 +6,7 @@ COPY go.mod ./
 COPY *.go ./
 COPY web/ ./web/
 
-ARG VERSION=1.0.0
+ARG VERSION=1.0.1
 ARG COMMIT=unknown
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64

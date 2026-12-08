@@ -5,7 +5,7 @@ services:
       context: .
       args:
         GO_IMAGE: "${GO_IMAGE:-docker.m.daocloud.io/library/golang:1.23-alpine}"
-        VERSION: "1.0.0"
+        VERSION: "1.0.1"
         COMMIT: "docker"
     container_name: netspeed
     restart: unless-stopped
